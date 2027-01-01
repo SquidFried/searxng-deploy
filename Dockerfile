@@ -18,3 +18,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 
 # Start SearXNG
 CMD ["searxng-web"]
+COPY settings.yml /etc/searxng/settings.yml
