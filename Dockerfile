@@ -9,6 +9,9 @@ ENV SEARXNG_IMAGE_PROXY=true
 # Let Railway set PORT dynamically, SearXNG uses 8080 internally
 ENV SEARXNG_PORT=8080
 
+# Copy custom settings (must be before CMD)
+COPY settings.yml /etc/searxng/settings.yml
+
 # Expose internal port
 EXPOSE 8080
 
@@ -18,4 +21,3 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 
 # Start SearXNG
 CMD ["searxng-web"]
-COPY settings.yml /etc/searxng/settings.yml
